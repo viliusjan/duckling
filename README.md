@@ -7,6 +7,7 @@
   <img alt="Firefox 140+" src="https://img.shields.io/badge/Firefox-140%2B%20%C2%B7%20ESR-8F33D6">
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-722ED1"></a>
   <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-2EA043">
+  <a href="https://github.com/viliusjan/duckling/actions/workflows/ci.yml"><img alt="Tests" src="https://github.com/viliusjan/duckling/actions/workflows/ci.yml/badge.svg"></a>
 </p>
 
 <p align="center">
