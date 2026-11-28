@@ -67,7 +67,7 @@ Works on Firefox 140 and newer, including Firefox ESR.
 - **Your password never leaves your device.** Login uses SRP, the same zero-knowledge protocol as Ente's own apps, with email verification and two-factor login supported.
 - **Your codes stay end-to-end encrypted.** They're decrypted only on your device, and nothing decrypted is ever written to disk. Only the key that unlocks your codes is kept, in memory. Your Ente master key is wiped right after login.
 - **Talks only to Ente.** No analytics, no tracking, no remote code. The developer receives nothing.
-- **Open and checkable.** Every cryptographic step cites the matching file in Ente's [open-source code](https://github.com/ente-io/ente), the login code is tested against Ente's own server test vectors, and [BUILDING.md](BUILDING.md) shows how to rebuild it and compare checksums.
+- **Open and checkable.** The crypto code cites the matching files in Ente's [open-source code](https://github.com/ente-io/ente), the login code is tested against a known-answer vector from Ente's own code (TOTP codes against the RFC 6238 vectors), and [BUILDING.md](BUILDING.md) shows how to rebuild it and compare checksums.
 
 Read the full [privacy policy](PRIVACY.md) for exactly what is stored and sent.
 

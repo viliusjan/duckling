@@ -33,8 +33,10 @@ To produce the same zip that was uploaded: `npm run zip`, which writes
 
 ## Checking the build matches
 
-The build is reproducible: building twice gives byte-identical files. To compare
-against the uploaded package:
+Building twice in the same folder gives byte-identical files (checked on
+Windows 11). On Windows, `background.js` still contains the build folder's path
+in one comment, so a Windows build matches only one made in a folder with the
+same path. To compare against the uploaded package:
 
 ```sh
 cd .output/firefox-mv3 && find . -type f | sort | xargs sha256sum | sha256sum
