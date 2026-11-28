@@ -13,9 +13,10 @@
  */
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import * as simpleIcons from 'simple-icons';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url)); // .pathname gives /C:/... on Windows
 const OUT = join(ROOT, 'public/icons');
 const CUSTOM = join(ROOT, 'assets/ente-icons');
 
