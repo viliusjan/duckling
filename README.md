@@ -113,7 +113,7 @@ Not yet. Duckling is read-only; add and edit codes in the Ente Auth app and they
 Passkeys aren't supported yet. Add an authenticator-app (TOTP) second factor to your Ente account to log in with Duckling.
 
 **Does it autofill codes into websites?**
-Not yet. That's planned, along with Firefox for Android and a Chrome version.
+Not yet. That's planned, along with a Chrome version. The manifest already allows Firefox for Android (142 and later), but Duckling has not been tested there.
 
 **I self-host Ente.**
 On the login screen, click "Using a self-hosted Ente server?" and enter your server's address.
