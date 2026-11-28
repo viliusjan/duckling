@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://addons.mozilla.org/firefox/addon/duckling-ente-auth/"><img alt="Firefox Add-on" src="https://img.shields.io/badge/Firefox-coming%20soon-FF7139?logo=firefoxbrowser&logoColor=white"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/duckling-ente-auth/"><img alt="Firefox Add-ons version" src="https://img.shields.io/amo/v/duckling-ente-auth?label=Firefox%20Add-ons&logo=firefoxbrowser&logoColor=white&color=FF7139"></a>
   <img alt="Firefox 140+" src="https://img.shields.io/badge/Firefox-140%2B%20%C2%B7%20ESR-8F33D6">
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-722ED1"></a>
   <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-2EA043">
@@ -11,7 +11,8 @@
 
 <p align="center">
   <b>Duckling</b> shows the 2FA codes from your <a href="https://ente.com/auth">Ente Auth</a> account right in Firefox,<br>
-  so you don't have to reach for your phone.
+  so you don't have to reach for your phone.<br>
+  Built with Claude Code.
 </p>
 
 > [!NOTE]
@@ -20,7 +21,7 @@
 
 ## ✨ Features
 
-- **Codes for the site you're on come first.** Open Duckling on GitHub and your GitHub code is at the top. Matching uses the real domain, so lookalike phishing sites don't get your code.
+- **Codes for the site you're on come first.** Open Duckling on GitHub and your GitHub code is at the top. Matching uses the site's domain, so a lookalike address does not bring a code to the top.
 - **Keyboard first.** <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd>, type a few letters, <kbd>Enter</kbd>, paste. Duckling closes itself after copying.
 - **Feels like Ente Auth.** The same service icons, tags, pinned codes, countdown bars and "next" code as the official app. Light and dark theme, compact list.
 - **Locks itself.** After inactivity (default 15 min), when your computer locks, and when Firefox closes. Unlock with your password or an optional PIN.
@@ -40,9 +41,9 @@
 
 ## 🚀 Install
 
-**From Firefox Add-ons:** coming soon. Version 1.0.0 is awaiting Mozilla's review.
+**From Firefox Add-ons:** [Duckling on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/duckling-ente-auth/).
 
-**From source** (until then):
+**From source:**
 
 1. Build it: see [BUILDING.md](BUILDING.md) (`npm ci && npm run build`).
 2. Open `about:debugging#/runtime/this-firefox` in Firefox.
@@ -66,7 +67,7 @@ Works on Firefox 140 and newer, including Firefox ESR.
 - **Your password never leaves your device.** Login uses SRP, the same zero-knowledge protocol as Ente's own apps, with email verification and two-factor login supported.
 - **Your codes stay end-to-end encrypted.** They're decrypted only on your device, and nothing decrypted is ever written to disk. Only the key that unlocks your codes is kept, in memory. Your Ente master key is wiped right after login.
 - **Talks only to Ente.** No analytics, no tracking, no remote code. The developer receives nothing.
-- **Open and checkable.** Every cryptographic step cites the matching file in Ente's [open-source code](https://github.com/ente-io/ente), the login code is tested against Ente's own server test vectors, and the build is byte-for-byte reproducible.
+- **Open and checkable.** Every cryptographic step cites the matching file in Ente's [open-source code](https://github.com/ente-io/ente), the login code is tested against Ente's own server test vectors, and [BUILDING.md](BUILDING.md) shows how to rebuild it and compare checksums.
 
 Read the full [privacy policy](PRIVACY.md) for exactly what is stored and sent.
 
@@ -79,7 +80,7 @@ Read the full [privacy policy](PRIVACY.md) for exactly what is stored and sent.
 | Memory (`storage.session`) | The decrypted authenticator key; with a PIN, a PIN-encrypted copy | On lock (the key) or when Firefox closes |
 | Nowhere | Your password, master key, private key, decrypted codes | Wiped right after use |
 
-- **Fast unlock:** like Ente's web app, Duckling keeps a second copy of your encrypted master key behind a lighter (64 MiB) password derivation, so unlocking takes under a second instead of several. A strong Ente password keeps this safe.
+- **Fast unlock:** like Ente's web app, Duckling keeps a second copy of your encrypted master key behind a lighter (64 MiB) password derivation, so unlocking is quicker. A strong Ente password keeps this safe.
 - **PIN:** a PIN never protects anything on disk. The PIN-encrypted key lives only in memory; after Firefox restarts, or after 5 wrong PINs, your password is required.
 - **Clipboard:** Duckling can't read your clipboard, so 30 s after a copy it clears whatever is there (you can turn this off).
 - **CSP:** only the extension's own scripts run. `wasm-unsafe-eval` lets libsodium compile its WebAssembly (needed for Argon2id); it does not allow JavaScript `eval`.
